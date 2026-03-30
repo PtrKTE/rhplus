@@ -13,9 +13,7 @@ class GenerateContratJob implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
-    public function __construct(
-        public Contrat $contrat
-    ) {}
+    public function __construct(protected Contrat $contrat) {}
 
     public function handle(ContratGenerator $generator): void
     {

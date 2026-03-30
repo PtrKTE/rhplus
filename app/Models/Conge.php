@@ -5,10 +5,12 @@ use App\Enums\StatutConge;
 use App\Models\Concerns\BelongsToCompany;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Spatie\Activitylog\LogOptions;
+use Spatie\Activitylog\Traits\LogsActivity;
 
 class Conge extends Model
 {
-    use BelongsToCompany;
+    use BelongsToCompany, LogsActivity;
 
     protected $fillable = [
         'company_id', 'employe_id', 'date_debut', 'date_fin', 'nb_jours', 'motif',
@@ -24,6 +26,20 @@ class Conge extends Model
         'valide_manager_le' => 'datetime',
         'valide_rh_le' => 'datetime',
     ];
+
+    public function getActivitylogOptions(): LogOptions
+    {
+        return LogOptions::defaults()
+            ->logOnly(['statut'])
+            ->logOnlyDirty()
+            ->dontSubmitEmptyLogs()
+            ->setDescriptionForEvent(fn(string $eventName) => match($eventName) {
+                'created' => 'Congé créé',
+                'updated' => 'Congé modifié',
+                'deleted' => 'Congé supprimé',
+                default   => $eventName,
+            });
+    }
 
     public function employe(): BelongsTo
     {

@@ -2,17 +2,18 @@
 namespace App\Notifications;
 
 use App\Models\Contrat;
+use App\Enums\TypeAlerte;
 use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
-class AlerteCDDNotification extends Notification implements ShouldQueue
+class AlerteCDDNotification extends Notification
 {
     use Queueable;
 
     public function __construct(
-        public Contrat $contrat
+        protected Contrat $contrat,
+        protected TypeAlerte $typeAlerte
     ) {}
 
     public function via(object $notifiable): array
@@ -22,21 +23,28 @@ class AlerteCDDNotification extends Notification implements ShouldQueue
 
     public function toMail(object $notifiable): MailMessage
     {
-        return (new MailMessage)
-            ->subject('Alerte : Échéance de contrat CDD')
-            ->greeting('Bonjour,')
-            ->line("Le contrat {$this->contrat->numero_contrat} arrive à échéance le {$this->contrat->date_fin->format('d/m/Y')}.")
-            ->line('Veuillez prendre les dispositions nécessaires.')
-            ->action('Voir le contrat', url('/'))
-            ->salutation('Cordialement, L\'équipe RH');
-    }
+        $employe = $this->contrat->employe;
+        $dateFin = $this->contrat->date_fin?->format('d/m/Y') ?? 'N/A';
 
-    public function toArray(object $notifiable): array
-    {
-        return [
-            'contrat_id' => $this->contrat->id,
-            'numero_contrat' => $this->contrat->numero_contrat,
-            'date_fin' => $this->contrat->date_fin,
-        ];
+        $subject = match($this->typeAlerte) {
+            TypeAlerte::J15 => "Alerte : Votre contrat expire dans 15 jours",
+            TypeAlerte::J10 => "Alerte : Votre contrat expire dans 10 jours",
+            TypeAlerte::EXPIRE => "Notification : Votre contrat est arrivé à échéance",
+        };
+
+        $message = match($this->typeAlerte) {
+            TypeAlerte::J15 => "Votre contrat N° {$this->contrat->numero_contrat} arrive à échéance le {$dateFin}. Veuillez vous rapprocher du service RH.",
+            TypeAlerte::J10 => "Rappel urgent : Votre contrat N° {$this->contrat->numero_contrat} expire le {$dateFin}. Merci de contacter le service RH dans les meilleurs délais.",
+            TypeAlerte::EXPIRE => "Votre contrat N° {$this->contrat->numero_contrat} est arrivé à échéance le {$dateFin}.",
+        };
+
+        return (new MailMessage)
+            ->subject($subject)
+            ->greeting("Bonjour {$employe->prenoms} {$employe->nom},")
+            ->line($message)
+            ->line("Type de contrat : {$this->contrat->type_contrat->value}")
+            ->line("Poste : " . ($employe->poste->intitule ?? 'N/A'))
+            ->action('Accéder à RHPLUS', url('/admin'))
+            ->salutation('Cordialement, Le service RH');
     }
 }

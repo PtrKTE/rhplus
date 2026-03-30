@@ -1,7 +1,7 @@
 <?php
 namespace App\Jobs;
 
-use App\Models\Contrat;
+use App\Services\AlerteCDDService;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
@@ -12,12 +12,8 @@ class SendAlerteCDDJob implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
-    public function __construct(
-        public Contrat $contrat
-    ) {}
-
-    public function handle(): void
+    public function handle(AlerteCDDService $service): void
     {
-        //
+        $service->verifier();
     }
 }

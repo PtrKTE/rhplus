@@ -9,19 +9,27 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Spatie\Activitylog\LogOptions;
+use Spatie\Activitylog\Traits\LogsActivity;
 
 class Employe extends Model
 {
-    use BelongsToCompany, SoftDeletes;
+    use BelongsToCompany, SoftDeletes, LogsActivity;
 
     protected $fillable = [
-        'company_id', 'matricule', 'nom', 'prenoms', 'genre', 'date_naissance',
-        'lieu_naissance', 'nationalite', 'situation_matrimoniale', 'nb_enfants',
-        'nb_parts_igr', 'num_cnps', 'num_cni', 'cni_date', 'telephone', 'email',
-        'adresse', 'contact_urgence_nom', 'contact_urgence_tel', 'photo_path',
+        'company_id', 'matricule', 'nom', 'prenoms', 'genre',
+        'date_naissance', 'lieu_naissance', 'nationalite',
+        'situation_familiale', 'nb_enfants', 'nb_parts_igr',
+        'cni_numero', 'cni_date', 'num_cnps', 'num_cmu',
+        'nb_personnes_cmu', 'couverture_maladie',
+        'telephone', 'telephone2', 'email_perso', 'email_pro',
+        'adresse', 'filiation_pere', 'filiation_mere',
+        'contact_urgence_nom', 'contact_urgence_lien', 'contact_urgence_tel',
+        'banque_code', 'banque_guichet', 'banque_compte', 'banque_cle', 'banque_nom',
         'poste_id', 'direction_id', 'service_id', 'equipe_id', 'superviseur_id',
-        'statut', 'date_embauche', 'date_sortie', 'motif_sortie',
-        'solde_tout_compte',
+        'site_travail', 'qualification', 'categorie_professionnelle', 'laboratoire',
+        'statut', 'date_embauche', 'date_sortie',
+        'motif_sortie', 'solde_tout_compte', 'photo_path',
     ];
 
     protected $casts = [
@@ -34,7 +42,22 @@ class Employe extends Model
         'solde_tout_compte' => 'decimal:2',
         'nb_enfants' => 'integer',
         'nb_parts_igr' => 'decimal:1',
+        'nb_personnes_cmu' => 'integer',
     ];
+
+    public function getActivitylogOptions(): LogOptions
+    {
+        return LogOptions::defaults()
+            ->logOnly(['nom', 'prenoms', 'statut', 'poste_id', 'direction_id', 'salaire_base'])
+            ->logOnlyDirty()
+            ->dontSubmitEmptyLogs()
+            ->setDescriptionForEvent(fn(string $eventName) => match($eventName) {
+                'created' => 'Employé créé',
+                'updated' => 'Employé modifié',
+                'deleted' => 'Employé supprimé',
+                default   => $eventName,
+            });
+    }
 
     public function poste(): BelongsTo
     {
@@ -94,6 +117,24 @@ class Employe extends Model
     public function bulletinsPaie(): HasMany
     {
         return $this->hasMany(BulletinPaie::class);
+    }
+
+    public function formations(): \Illuminate\Database\Eloquent\Relations\BelongsToMany
+    {
+        return $this->belongsToMany(Formation::class, 'formation_employe')
+            ->using(FormationEmploye::class)
+            ->withPivot(['statut_participation', 'note', 'certificat_path'])
+            ->withTimestamps();
+    }
+
+    public function evaluations(): HasMany
+    {
+        return $this->hasMany(Evaluation::class);
+    }
+
+    public function evaluationsEffectuees(): HasMany
+    {
+        return $this->hasMany(Evaluation::class, 'evaluateur_id');
     }
 
     public function getNomCompletAttribute(): string
