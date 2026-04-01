@@ -7,6 +7,30 @@ Stack : Laravel 12 · Filament 3 · Livewire 3 · Spatie Permission (teams) · M
 
 ---
 
+## Workflow Git
+
+| Branche   | Usage                                      |
+|-----------|--------------------------------------------|
+| `develop` | Développement quotidien — tous les commits |
+| `main`    | Releases stables uniquement (tags v1.x.x)  |
+
+```bash
+# Développement quotidien
+git checkout develop
+# ... code, commits ...
+git push
+
+# Release stable
+git checkout main
+git merge develop
+git push
+git tag -a v1.2.0 -m "description"
+git push origin v1.2.0
+git checkout develop   # toujours revenir sur develop
+```
+
+---
+
 ## Démarrage du serveur
 
 ```bash
