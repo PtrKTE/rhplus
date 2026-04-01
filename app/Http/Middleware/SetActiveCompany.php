@@ -10,9 +10,13 @@ class SetActiveCompany
     public function handle(Request $request, Closure $next): Response
     {
         if ($user = $request->user()) {
-            $companyId = $user->company_id;
-            if ($companyId) {
-                session(['company_id' => $companyId]);
+            if (! session('company_switched')) {
+                $companyId = $user->company_id;
+                if ($companyId) {
+                    session(['company_id' => $companyId]);
+                }
+            }
+            if ($companyId = session('company_id')) {
                 setPermissionsTeamId($companyId);
             }
         }

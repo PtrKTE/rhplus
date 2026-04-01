@@ -1,0 +1,278 @@
+==============================================================================
+  STATUT D'AVANCEMENT — RHPLUS
+  Généré le : 01/04/2026
+  Version   : 1.1.0
+  Projet    : Application de Gestion des Ressources Humaines
+  Stack     : Laravel 12 · Filament 3 · MySQL · PHP 8.4
+==============================================================================
+
+
+------------------------------------------------------------------------------
+  PHASE 1 — LES FONDATIONS                                         [100%] ✅
+------------------------------------------------------------------------------
+
+  [✅] Fiche entreprise complète
+       → Raison sociale, RCCM, logo, convention collective, représentant légal,
+         forme juridique, capital, numéro contribuable, adresse, email, tel.
+         Tous les champs du cahier des charges couverts.
+
+  [✅] Gestion partenaires / mandants
+       → Modèle Partenaire + PartenaireResource Filament
+         Lié aux contrats de travail (employeur réel / mandant)
+
+  [✅] Organigramme interne (Directions, Services, Équipes, Postes)
+       → 4 Resources Filament dédiées, paramétrables
+
+  [✅] Dossier employé complet
+       → Identité, coordonnées, données bancaires, CNPS, CMU, sortie
+         EmployeResource (498 lignes), tous les blocs du CDC présents
+         Matricule généré automatiquement
+
+  [✅] Photo d'identité employé
+       → Champ photo_path + FileUpload Filament
+
+  [✅] Génération automatique des contrats
+       → CDD, CDI, Stage Professionnel, Stage École (PHPWord)
+         Action Filament "Générer DOCX" depuis la fiche contrat
+
+  [✅] Calcul automatique de la paie dans le contrat
+       → PaieCalculator : barème ivoirien complet
+         ITS, CN (Contribution Nationale), CNPS salarié/patronal, RICF
+         Gestion des parts fiscales (quotient familial)
+
+  [✅] Alertes CDD automatiques (J-15, J-10, EXPIRÉ)
+       → AlerteCDDService + AlerteCDDNotification
+         Commande artisan planifiée : app:check-cdd-alerts
+
+  [✅] Historique contrats + avenants
+       → AvenantResource + HistoriqueResource
+
+  [✅] Traçabilité complète (activity log)
+       → Spatie Activity Log actif sur Employé, Contrat, Congé, Absence
+
+  [✅] Import employés depuis Excel (C2P + CPF)
+       → 202 employés C2P + 69 employés CPF importés via Maatwebsite Excel
+         Seeder CpfFaesSeeder : Entreprise CPF, partenaire FAES,
+         directions/postes/équipes créés avant import
+         Fix Laravel 12 : Storage::disk('local')->path() pour le chemin fichier
+         Fix unique : champs nullable (cni_numero, num_cnps, banque_compte)
+         convertis null si vide pour éviter violation de contrainte unique
+
+  [✅] Multi-tenant complet : C2P SA + CPF
+       → 2 entreprises actives, données cloisonnées par company_id
+
+
+------------------------------------------------------------------------------
+  PHASE 2 — SUIVI DU TEMPS                                          [85%] ⚠️
+------------------------------------------------------------------------------
+
+  [✅] Types d'absences paramétrables
+       → TypeAbsenceResource, référentiel complet (maladie, maternité,
+         paternité, mise à pied, permission, etc.)
+
+  [✅] Enregistrement des absences
+       → AbsenceResource avec calcul nb_jours, justificatif, statut
+
+  [✅] Jours fériés CI (exclus du calcul)
+       → JourFerieResource + utilisé dans KpiRhWidget
+
+  [✅] Taux d'absentéisme calculé automatiquement
+       → KpiRhWidget : formule (jours absence / effectif × jours ouvrés)
+
+  [✅] Demande de congé en ligne (panel Espace employé)
+       → CongeResource + panel Espace
+
+  [✅] Circuit de validation 3 étapes (Employé → Manager → RH)
+       → Workflow dans CongeResource + CongeObserver
+
+  [✅] Déduction automatique du solde à l'approbation RH
+       → CongeObserver → SoldeConge
+
+  [✅] Notifications employé (congé approuvé / refusé)
+       → CongeApprouveNotification + CongeRefuseNotification
+
+  [⚠️] Calendrier visuel interactif des absences/congés
+       → Non visible — Widget calendrier à créer / à confirmer
+
+  [⚠️] Solde congés visible par l'employé dans son espace
+       → Modèle SoldeConge existant, affichage panel Espace à vérifier
+
+  [❌] Comparaison absentéisme N / N-1 / N-2
+       → Non implémenté
+
+
+------------------------------------------------------------------------------
+  PHASE 3 — TABLEAUX DE BORD                                        [80%] ⚠️
+------------------------------------------------------------------------------
+
+  [✅] Effectif actif, répartition par direction
+       → StatsOverviewWidget + EffectifParDirectionChart
+
+  [✅] Taux d'absentéisme global
+       → KpiRhWidget
+
+  [✅] Taux de turnover (mensuel / annuel)
+       → KpiRhWidget
+
+  [✅] Masse salariale et coût moyen par employé
+       → KpiRhWidget + MasseSalarialeChart
+
+  [✅] Contrats arrivant à échéance (alertes visuelles)
+       → AlertesContratsWidget + ContratsExpirantsWidget
+
+  [✅] Pyramide des âges
+       → PyramideAgesWidget
+
+  [✅] Export Excel / PDF
+       → EmployesExport, BulletinsPaieExport, ListingStaffExport
+
+  [✅] Listing staff exportable
+       → ListingStaffPage avec export Excel (Maatwebsite)
+
+  [❌] Rapports programmables (mensuel, trimestriel, annuel)
+       → Pas de scheduling de rapport automatique
+
+  [❌] Répartition Hommes / Femmes
+       → Pas de widget dédié
+
+  [❌] Registre du personnel conforme à la réglementation CI
+       → Non implémenté
+
+
+------------------------------------------------------------------------------
+  PHASE 4 — PAIE & PERFORMANCES                                     [70%] ⚠️
+------------------------------------------------------------------------------
+
+  [✅] Bulletins de paie (génération)
+       → BulletinPaieResource + BulletinPdfService + template PDF (DomPDF)
+
+  [✅] Calcul complet ITS, CN, CNPS, RICF, charges patronales
+       → PaieCalculator avec barèmes CI à jour
+
+  [✅] Prise en compte des absences dans le bulletin
+       → Paramètre deductionAbsence dans PaieCalculator
+
+  [✅] Suivi objectifs commerciaux par employé
+       → ObjectifCommercialResource + ObjectifsExport
+
+  [✅] Performance par équipe / zone / produit
+       → Panel Superviseur (ObjectifsEquipeResource)
+         Panel Direction (ObjectifDirectionResource)
+
+  [✅] Évaluations employés
+       → EvaluationResource
+
+  [✅] Formations
+       → FormationResource
+
+  [⚠️] Export virement bancaire
+       → EmployesExport existant, pas de format virement spécifique
+
+  [⚠️] Grilles salariales par catégorie professionnelle
+       → Champ categorie_professionnelle présent sur Employe/Poste
+         mais pas de table de grilles dédiée
+
+  [❌] DISA CNPS (Déclaration Individuelle de Salaire Annuelle)
+       → Non implémenté
+
+  [❌] Déclarations sociales (ITS, IGR, retenues à la source)
+       → Non implémenté
+
+
+------------------------------------------------------------------------------
+  PHASE 5 — FONCTIONS TRANSVERSES                                   [85%] ⚠️
+------------------------------------------------------------------------------
+
+  [✅] Multi-panels Filament (Admin, RH, Direction, Superviseur, Espace)
+       → 4 panels opérationnels sur des URL distinctes
+
+  [✅] Multi-tenant (isolation par company_id)
+       → Trait BelongsToCompany + middleware SetActiveCompany
+
+  [✅] RBAC (rôles et permissions)
+       → Spatie Permission : super_admin, rh, direction, superviseur, employe
+
+  [✅] Company Switcher (nouveau — v1.1.0)
+       → Dropdown topbar Filament permettant au super_admin de basculer
+         entre entreprises (C2P ↔ CPF) sans déconnexion
+       → Route POST /admin/switch-company/{id} + CompanySwitchController
+       → Middleware SetActiveCompany : flag company_switched en session
+         pour ne pas écraser le switch manuel
+       → Composant Livewire CompanySwitcher + Alpine.js
+       → Vérification du rôle par requête directe en base (model_has_roles)
+         indépendante du cache Spatie — résout le bug de disparition du bouton
+
+  [✅] Import employés depuis Excel
+       → EmployesImport (Maatwebsite)
+
+  [✅] Stockage documents employé
+       → DocumentResource
+
+  [✅] Self-service employé
+       → Panel Espace : congés, absences, bulletins, contrats
+
+  [✅] Gestion des utilisateurs
+       → UtilisateurResource
+
+  [⚠️] Migration données depuis Excel
+       → Import employés OK (C2P + CPF)
+         Import historique contrats/absences : non implémenté
+
+  [❌] Tests automatisés
+       → Dossier tests/ vide — aucun test PHPUnit/Pest
+
+
+------------------------------------------------------------------------------
+  SYNTHÈSE GLOBALE
+------------------------------------------------------------------------------
+
+  Phase 1 — Fondations          [████████████]  100%  ✅
+  Phase 2 — Suivi du temps      [██████████░░]   85%  ⚠️
+  Phase 3 — Tableaux de bord    [█████████░░░]   80%  ⚠️
+  Phase 4 — Paie & Performances [████████░░░░]   70%  ⚠️
+  Phase 5 — Transverse          [██████████░░]   85%  ⚠️
+
+  Avancement global estimé : ~84%
+
+
+------------------------------------------------------------------------------
+  CHANGELOG v1.1.0  (01/04/2026)
+------------------------------------------------------------------------------
+
+  + Company Switcher topbar pour super_admin (C2P ↔ CPF sans déconnexion)
+  + Seeder CpfFaesSeeder : Entreprise CPF, partenaire FAES,
+    directions/postes/équipes C2P et CPF
+  + Import 202 employés C2P + 69 employés CPF depuis Excel
+  ~ Fix SetActiveCompany : flag company_switched préserve le switch en session
+  ~ Fix EmployeResource : Storage::disk('local')->path() pour Laravel 12
+  ~ Fix EmployesImport : champs nullable convertis null si vide (contrainte unique)
+  ~ Fix CompanySwitcher : vérification rôle via requête DB directe (model_has_roles)
+    → résout la disparition du bouton après switch de company
+
+
+------------------------------------------------------------------------------
+  RESTE À FAIRE — PRIORITÉS
+------------------------------------------------------------------------------
+
+  PRIORITÉ HAUTE
+  1. Calendrier visuel interactif (absences / congés)
+  2. Solde de congés visible dans le panel Espace employé
+  3. Grilles salariales — table dédiée par catégorie / convention
+
+  PRIORITÉ MOYENNE
+  4. Comparatif absentéisme N / N-1 / N-2
+  5. Répartition Hommes / Femmes dans le dashboard
+  6. Format export virement bancaire (normes bancaires CI)
+  7. Registre du personnel conforme réglementation ivoirienne
+
+  PRIORITÉ COMPLÉMENTAIRE
+  8. DISA CNPS (déclaration annuelle individuelle)
+  9. Déclarations sociales (ITS, IGR)
+  10. Import historique contrats et absences depuis Excel
+  11. Rapports programmables (mensuel, trimestriel, annuel)
+  12. Tests automatisés PHPUnit / Pest
+
+
+==============================================================================
+  FIN DU RAPPORT
+==============================================================================

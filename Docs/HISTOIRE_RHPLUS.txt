@@ -1,0 +1,556 @@
+==================================================
+  HISTOIRE COMPLETE DU PROJET -- RSI
+==================================================
+
+Genere le : 30/03/2026 a 13:36
+Projet    : rhplus
+Chemin    : /Applications/MAMP/htdocs/rhplus
+
+--------------------------------------------------
+  1. IDENTITE DU PROJET
+--------------------------------------------------
+
+Nom du projet : rhplus
+
+Stack technique detectee :
+  [Node.js / JavaScript]
+  dep: @tailwindcss/vite ^4.0.0
+  dep: axios ^1.11.0
+  dep: concurrently ^9.0.1
+  dep: laravel-vite-plugin ^2.0.0
+  dep: tailwindcss ^4.0.0
+  dep: vite ^7.0.7
+  [PHP / Laravel]
+  dep: php ^8.2
+  dep: barryvdh/laravel-dompdf ^3.0
+  dep: filament/filament ^3.0
+  dep: laravel/framework ^12.0
+  dep: laravel/horizon ^5.0
+  dep: laravel/tinker ^2.10.1
+  dep: livewire/livewire ^3.0
+  dep: maatwebsite/excel ^3.0
+  dep: phpoffice/phpword ^1.0
+  dep: spatie/laravel-activitylog ^4.0
+  dep: spatie/laravel-permission ^6.0
+
+Naissance du projet (1er commit) :
+  14/03/2026 a 22:16 -- feat: initial RHPLUS setup — Laravel 12, migrations, models, seeders, Filament
+
+Dernier commit :
+  30/03/2026 a 13:24 -- feat: modules RH complets — Filament multi-panels, classification employés, primes contrats, listing staff
+
+Age du projet :
+  15 jours de developpement
+
+Total commits        : 2
+Total tags/versions  : 1
+Branches             : * main   remotes/origin/main 
+
+--------------------------------------------------
+  2. GENESE -- LE DEBUT DU PROJET
+--------------------------------------------------
+
+5 premiers commits :
+  [14/03/2026 22:16] feat: initial RHPLUS setup — Laravel 12, migrations, models, seeders, Filament
+  Hash : aad189d
+  Detail : - Laravel 12 with FilamentPHP 3, Spatie Permission (teams), Horizon, DomPDF, PHPWord
+- 20 custom migrations for multi-tenant HR management (company_id isolation)
+- 17 Eloquent models with BelongsToCompany trait, enums, observers
+- Seeders: C2P SA enterprise, directions, postes, types absence, jours fériés CI, roles, users
+- Filament admin panel with SetActiveCompany middleware
+
+Co-Authored-By: Claude Opus 4.6 <noreply@anthropic.com>
+
+  ---
+  [30/03/2026 13:24] feat: modules RH complets — Filament multi-panels, classification employés, primes contrats, listing staff
+  Hash : f972c67
+  Detail : - Nouveaux champs Employe : qualification, categorie_professionnelle, laboratoire
+- Nouvelles primes Contrat : prime_responsabilite, prime_logement, prime_fonction
+- Page Listing Staff combinée (employé + contrat actif) exportable Excel
+- Template import enrichi (35 colonnes)
+- Panneaux Filament : Admin, Direction, Superviseur, Espace collaborateur
+- Modules : Absences workflow, Avenants, Formations, Évaluations, Historique
+- Widgets KPI : taux absentéisme, pyramide âges, stats RH
+- Notifications : congés/absences approuvés/refusés
+- Exports : PDF employés, Excel listing staff, bulletins paie
+- Observateurs : Conge, Absence, Avenant, Contrat
+- Activity Log Spatie sur Employe, Contrat, Conge, Utilisateur
+- Logo SVG + favicon + sidebar collapsible sur tous les panneaux
+
+Co-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>
+
+  ---
+
+Structure du 1er commit :
+commit aad189d0b33cb533e89aace6fa48e7b654fa9cae
+Author: PTRKE <patrick.tetchi@outlook.com>
+Date:   Sat Mar 14 22:16:41 2026 +0000
+
+    feat: initial RHPLUS setup — Laravel 12, migrations, models, seeders, Filament
+    
+    - Laravel 12 with FilamentPHP 3, Spatie Permission (teams), Horizon, DomPDF, PHPWord
+    - 20 custom migrations for multi-tenant HR management (company_id isolation)
+    - 17 Eloquent models with BelongsToCompany trait, enums, observers
+    - Seeders: C2P SA enterprise, directions, postes, types absence, jours fériés CI, roles, users
+    - Filament admin panel with SetActiveCompany middleware
+    
+    Co-Authored-By: Claude Opus 4.6 <noreply@anthropic.com>
+
+ .editorconfig                                      |    18 +
+ .env.example                                       |    65 +
+ .gitattributes                                     |    11 +
+ .gitignore                                         |    24 +
+ README.md                                          |    59 +
+ app/Console/Commands/VerifierEcheancesContrats.php |    21 +
+ app/Enums/Genre.php                                |     6 +
+ app/Enums/StatutAbsence.php                        |     7 +
+ app/Enums/StatutBulletin.php                       |     7 +
+ app/Enums/StatutConge.php                          |     9 +
+ app/Enums/StatutContrat.php                        |     8 +
+ app/Enums/StatutEmploye.php                        |    10 +
+ app/Enums/TypeAlerte.php                           |     7 +
+ app/Enums/TypeContrat.php                          |     8 +
+ app/Http/Controllers/Controller.php                |     8 +
+ app/Http/Middleware/SetActiveCompany.php           |    21 +
+ app/Jobs/GenerateContratJob.php                    |    24 +
+ app/Jobs/SendAlerteCDDJob.php                      |    23 +
+ app/Models/Absence.php                             |    39 +
+ app/Models/AlerteContrat.php                       |    34 +
+ app/Models/BulletinPaie.php                        |    51 +
+ app/Models/Concerns/BelongsToCompany.php           |    40 +
+ app/Models/Conge.php                               |    42 +
+ app/Models/Contrat.php                             |    74 +
+ app/Models/Direction.php                           |    29 +
+ app/Models/Document.php                            |    36 +
+
+--------------------------------------------------
+  3. TIMELINE CHRONOLOGIQUE COMPLETE
+--------------------------------------------------
+
+Tous les commits (du plus ancien au plus recent) :
+
+  DATE    : 14/03/2026 a 22:16
+  COMMIT  : feat: initial RHPLUS setup — Laravel 12, migrations, models, seeders, Filament
+  HASH    : aad189d
+  DETAIL  : - Laravel 12 with FilamentPHP 3, Spatie Permission (teams), Horizon, DomPDF, PHPWord
+- 20 custom migrations for multi-tenant HR management (company_id isolation)
+- 17 Eloquent models with BelongsToCompany trait, enums, observers
+- Seeders: C2P SA enterprise, directions, postes, types absence, jours fériés CI, roles, users
+- Filament admin panel with SetActiveCompany middleware
+
+Co-Authored-By: Claude Opus 4.6 <noreply@anthropic.com>
+
+  --------------------------------
+  DATE    : 30/03/2026 a 13:24
+  COMMIT  : feat: modules RH complets — Filament multi-panels, classification employés, primes contrats, listing staff
+  HASH    : f972c67
+  DETAIL  : - Nouveaux champs Employe : qualification, categorie_professionnelle, laboratoire
+- Nouvelles primes Contrat : prime_responsabilite, prime_logement, prime_fonction
+- Page Listing Staff combinée (employé + contrat actif) exportable Excel
+- Template import enrichi (35 colonnes)
+- Panneaux Filament : Admin, Direction, Superviseur, Espace collaborateur
+- Modules : Absences workflow, Avenants, Formations, Évaluations, Historique
+- Widgets KPI : taux absentéisme, pyramide âges, stats RH
+- Notifications : congés/absences approuvés/refusés
+- Exports : PDF employés, Excel listing staff, bulletins paie
+- Observateurs : Conge, Absence, Avenant, Contrat
+- Activity Log Spatie sur Employe, Contrat, Conge, Utilisateur
+- Logo SVG + favicon + sidebar collapsible sur tous les panneaux
+
+Co-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>
+
+  --------------------------------
+
+--------------------------------------------------
+  4. VERSIONS ET JALONS OFFICIELS
+--------------------------------------------------
+
+  VERSION : v1.10
+  Date    : 14/03/2026
+  Message : v1.10           feat: initial RHPLUS setup — Laravel 12, migrations, models, seeders, Filament
+  --------------------------------
+
+
+--------------------------------------------------
+  5. ARCHITECTURE ET STRUCTURE TECHNIQUE
+--------------------------------------------------
+
+Arborescence principale :
+  .
+  ./.claude
+  ./.editorconfig
+  ./.env
+  ./.env.example
+  ./.git
+  ./.gitattributes
+  ./.gitignore
+  ./HISTOIRE_PROJET.txt
+  ./README.md
+  ./TdB_Suivi Admin RH_C2P 2025CRMxlsx.xlsx
+  ./app
+  ./app/Console
+  ./app/Console/Commands
+  ./app/Enums
+  ./app/Enums/Genre.php
+  ./app/Enums/StatutAbsence.php
+  ./app/Enums/StatutAvenant.php
+  ./app/Enums/StatutBulletin.php
+  ./app/Enums/StatutConge.php
+  ./app/Enums/StatutContrat.php
+  ./app/Enums/StatutEmploye.php
+  ./app/Enums/StatutEvaluation.php
+  ./app/Enums/StatutFormation.php
+  ./app/Enums/StatutParticipation.php
+  ./app/Enums/TypeAlerte.php
+  ./app/Enums/TypeAvenant.php
+  ./app/Enums/TypeContrat.php
+  ./app/Enums/TypeFormation.php
+  ./app/Exports
+  ./app/Exports/BulletinsPaieExport.php
+  ./app/Exports/EmployesExport.php
+  ./app/Exports/EmployesPdfExport.php
+  ./app/Exports/ListingStaffExport.php
+  ./app/Exports/ObjectifsExport.php
+  ./app/Filament
+  ./app/Filament/Admin
+  ./app/Filament/Direction
+  ./app/Filament/Espace
+  ./app/Filament/Pages
+  ./app/Filament/Resources
+  ./app/Filament/Superviseur
+  ./app/Filament/Widgets
+  ./app/Http
+  ./app/Http/Controllers
+  ./app/Http/Middleware
+  ./app/Imports
+  ./app/Imports/EmployesImport.php
+  ./app/Jobs
+  ./app/Jobs/GenerateContratJob.php
+  ./app/Jobs/SendAlerteCDDJob.php
+  ./app/Models
+  ./app/Models/Absence.php
+  ./app/Models/AlerteContrat.php
+  ./app/Models/Avenant.php
+  ./app/Models/BulletinPaie.php
+  ./app/Models/Concerns
+  ./app/Models/Conge.php
+  ./app/Models/Contrat.php
+  ./app/Models/Direction.php
+  ./app/Models/Document.php
+  ./app/Models/Employe.php
+  ./app/Models/Entreprise.php
+  ./app/Models/Equipe.php
+  ./app/Models/Evaluation.php
+  ./app/Models/Formation.php
+  ./app/Models/FormationEmploye.php
+  ./app/Models/JourFerie.php
+  ./app/Models/ObjectifCommercial.php
+  ./app/Models/Partenaire.php
+  ./app/Models/Poste.php
+  ./app/Models/Service.php
+  ./app/Models/SoldeConge.php
+  ./app/Models/TypeAbsence.php
+  ./app/Models/Utilisateur.php
+  ./app/Notifications
+  ./app/Notifications/AbsenceApprouveNotification.php
+  ./app/Notifications/AbsenceRefuseNotification.php
+  ./app/Notifications/AlerteCDDNotification.php
+  ./app/Notifications/CongeApprouveNotification.php
+
+Fichiers de configuration cles :
+  [TROUVE] .env.example
+    APP_NAME=Laravel
+    APP_ENV=local
+    APP_KEY=
+    APP_DEBUG=true
+    APP_URL=http://localhost
+    
+    APP_LOCALE=en
+    APP_FALLBACK_LOCALE=en
+    APP_FAKER_LOCALE=en_US
+    
+    APP_MAINTENANCE_DRIVER=file
+    # APP_MAINTENANCE_STORE=database
+    
+    # PHP_CLI_SERVER_WORKERS=4
+    
+    BCRYPT_ROUNDS=12
+    
+    LOG_CHANNEL=stack
+    LOG_STACK=single
+    LOG_DEPRECATIONS_CHANNEL=null
+    LOG_LEVEL=debug
+    
+    DB_CONNECTION=sqlite
+    # DB_HOST=127.0.0.1
+    # DB_PORT=3306
+
+  [TROUVE] config/app.php
+    <?php
+    
+    return [
+    
+        /*
+        |--------------------------------------------------------------------------
+        | Application Name
+        |--------------------------------------------------------------------------
+        |
+        | This value is the name of your application, which will be used when the
+        | framework needs to place the application's name in a notification or
+        | other UI elements where an application name needs to be displayed.
+        |
+        */
+    
+        'name' => env('APP_NAME', 'Laravel'),
+    
+        /*
+        |--------------------------------------------------------------------------
+        | Application Environment
+        |--------------------------------------------------------------------------
+        |
+        | This value determines the "environment" your application is currently
+        | running in. This may determine how you prefer to configure various
+        | services the application utilizes. Set this in your ".env" file.
+
+  [TROUVE] config/database.php
+    <?php
+    
+    use Illuminate\Support\Str;
+    use Pdo\Mysql;
+    
+    return [
+    
+        /*
+        |--------------------------------------------------------------------------
+        | Default Database Connection Name
+        |--------------------------------------------------------------------------
+        |
+        | Here you may specify which of the database connections below you wish
+        | to use as your default connection for database operations. This is
+        | the connection which will be utilized unless another connection
+        | is explicitly specified when you execute a query / statement.
+        |
+        */
+    
+        'default' => env('DB_CONNECTION', 'sqlite'),
+    
+        /*
+        |--------------------------------------------------------------------------
+        | Database Connections
+        |--------------------------------------------------------------------------
+
+  [TROUVE] vite.config.js
+    import { defineConfig } from 'vite';
+    import laravel from 'laravel-vite-plugin';
+    import tailwindcss from '@tailwindcss/vite';
+    
+    export default defineConfig({
+        plugins: [
+            laravel({
+                input: ['resources/css/app.css', 'resources/js/app.js'],
+                refresh: true,
+            }),
+            tailwindcss(),
+        ],
+        server: {
+            watch: {
+                ignored: ['**/storage/framework/views/**'],
+            },
+        },
+    });
+
+
+Modeles / entites metier :
+  - ./app/Models/Absence.php
+  - ./app/Models/AlerteContrat.php
+  - ./app/Models/Avenant.php
+  - ./app/Models/BulletinPaie.php
+  - ./app/Models/Concerns/BelongsToCompany.php
+  - ./app/Models/Conge.php
+  - ./app/Models/Contrat.php
+  - ./app/Models/Direction.php
+  - ./app/Models/Document.php
+  - ./app/Models/Employe.php
+  - ./app/Models/Entreprise.php
+  - ./app/Models/Equipe.php
+  - ./app/Models/Evaluation.php
+  - ./app/Models/Formation.php
+  - ./app/Models/FormationEmploye.php
+  - ./app/Models/JourFerie.php
+  - ./app/Models/ObjectifCommercial.php
+  - ./app/Models/Partenaire.php
+  - ./app/Models/Poste.php
+  - ./app/Models/Service.php
+  - ./app/Models/SoldeConge.php
+  - ./app/Models/TypeAbsence.php
+  - ./app/Models/Utilisateur.php
+
+Migrations (ordre chronologique) :
+  - ./database/migrations/2025_01_01_000001_create_entreprises_table.php
+  - ./database/migrations/2025_01_01_000002_create_utilisateurs_table.php
+  - ./database/migrations/2025_01_01_000003_create_partenaires_table.php
+  - ./database/migrations/2025_01_01_000004_create_directions_table.php
+  - ./database/migrations/2025_01_01_000005_create_postes_table.php
+  - ./database/migrations/2025_01_01_000006_create_employes_table.php
+  - ./database/migrations/2025_01_01_000007_create_services_table.php
+  - ./database/migrations/2025_01_01_000008_create_equipes_table.php
+  - ./database/migrations/2025_01_01_000009_alter_employes_add_foreign_keys.php
+  - ./database/migrations/2025_01_01_000010_create_types_absence_table.php
+  - ./database/migrations/2025_01_01_000011_create_jours_feries_table.php
+  - ./database/migrations/2025_01_01_000012_create_contrats_table.php
+  - ./database/migrations/2025_01_01_000013_create_alertes_contrat_table.php
+  - ./database/migrations/2025_01_01_000014_create_absences_table.php
+  - ./database/migrations/2025_01_01_000015_create_conges_table.php
+  - ./database/migrations/2025_01_01_000016_create_soldes_conges_table.php
+  - ./database/migrations/2025_01_01_000017_create_bulletins_paie_table.php
+  - ./database/migrations/2025_01_01_000018_create_objectifs_commerciaux_table.php
+  - ./database/migrations/2025_01_01_000019_create_documents_table.php
+  - ./database/migrations/2025_01_01_000020_create_cache_and_jobs_tables.php
+  - ./database/migrations/2026_03_14_220448_create_permission_tables.php
+  - ./database/migrations/2026_03_14_220459_create_activity_log_table.php
+  - ./database/migrations/2026_03_14_220500_add_event_column_to_activity_log_table.php
+  - ./database/migrations/2026_03_14_220501_add_batch_uuid_column_to_activity_log_table.php
+  - ./database/migrations/2026_03_14_224316_create_telescope_entries_table.php
+  - ./database/migrations/2026_03_14_224453_create_sessions_table.php
+  - ./database/migrations/2026_03_16_000000_add_workflow_columns_to_absences_table.php
+  - ./database/migrations/2026_03_16_000001_create_avenants_table.php
+  - ./database/migrations/2026_03_16_000002_create_formations_table.php
+  - ./database/migrations/2026_03_16_000003_create_formation_employe_table.php
+  - ./database/migrations/2026_03_16_000004_create_evaluations_table.php
+  - ./database/migrations/2026_03_16_100000_add_classification_to_employes_table.php
+  - ./database/migrations/2026_03_16_100001_add_primes_to_contrats_table.php
+
+Routes (si Laravel) :
+  [web.php]
+  Route::get('/', function () {
+
+--------------------------------------------------
+  6. DOCUMENTATION INTERNE
+--------------------------------------------------
+
+[FICHIER : README.md]
+---
+  <p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+  
+  <p align="center">
+  <a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
+  <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
+  <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
+  <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+  </p>
+  
+  ## About Laravel
+  
+  Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+  
+  - [Simple, fast routing engine](https://laravel.com/docs/routing).
+  - [Powerful dependency injection container](https://laravel.com/docs/container).
+  - Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
+  - Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
+  - Database agnostic [schema migrations](https://laravel.com/docs/migrations).
+  - [Robust background job processing](https://laravel.com/docs/queues).
+  - [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+  
+  Laravel is accessible, powerful, and provides tools required for large, robust applications.
+  
+  ## Learning Laravel
+  
+  Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+  
+  If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+  
+  ## Laravel Sponsors
+  
+  We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+  
+  ### Premium Partners
+  
+  - **[Vehikl](https://vehikl.com)**
+  - **[Tighten Co.](https://tighten.co)**
+  - **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
+  - **[64 Robots](https://64robots.com)**
+  - **[Curotec](https://www.curotec.com/services/technologies/laravel)**
+  - **[DevSquad](https://devsquad.com/hire-laravel-developers)**
+  - **[Redberry](https://redberry.international/laravel-development)**
+  - **[Active Logic](https://activelogic.com)**
+  
+  ## Contributing
+  
+  Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+  
+  ## Code of Conduct
+  
+  In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+  
+  ## Security Vulnerabilities
+  
+  If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+  
+  ## License
+  
+  The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+
+--------------------------------------------------
+  7. ETAT ACTUEL -- OU EN EST LE PROJET
+--------------------------------------------------
+
+Derniere version stable : v1.10-1-gf972c67
+
+Fichiers modifies non commites :
+  ?? .claude/
+  ?? HISTOIRE_PROJET.txt
+  ?? "TdB_Suivi Admin RH_C2P 2025CRMxlsx.xlsx"
+
+Nouveaux fichiers non trackes :
+  [NOUVEAU] .claude/
+  [NOUVEAU] HISTOIRE_PROJET.txt
+  [NOUVEAU] "TdB_Suivi Admin RH_C2P 2025CRMxlsx.xlsx"
+
+Diff resume (fichiers en cours) :
+
+--------------------------------------------------
+  8. ANALYSE D'ACTIVITE
+--------------------------------------------------
+
+Jours les plus actifs :
+  1 commits -- 30/03/2026
+  1 commits -- 14/03/2026
+
+Fichiers les plus modifies (coeur du projet) :
+    2 modifs -- routes/console.php
+    2 modifs -- bootstrap/providers.php
+    2 modifs -- app/Services/PaieCalculator.php
+    2 modifs -- app/Services/ContratGenerator.php
+    2 modifs -- app/Services/AlerteCDDService.php
+    2 modifs -- app/Providers/Filament/AdminPanelProvider.php
+    2 modifs -- app/Providers/AppServiceProvider.php
+    2 modifs -- app/Observers/ContratObserver.php
+    2 modifs -- app/Observers/CongeObserver.php
+    2 modifs -- app/Notifications/AlerteCDDNotification.php
+    2 modifs -- app/Models/Utilisateur.php
+    2 modifs -- app/Models/Employe.php
+    2 modifs -- app/Models/Contrat.php
+    2 modifs -- app/Models/Conge.php
+    2 modifs -- app/Models/Absence.php
+
+Sessions de travail distinctes :
+  30/03/2026 | feat: modules RH complets — Filament multi-panels, classification employés, primes contrats, listing staff
+  14/03/2026 | feat: initial RHPLUS setup — Laravel 12, migrations, models, seeders, Filament
+
+--------------------------------------------------
+  9. SYNTHESE EXECUTIVE
+--------------------------------------------------
+
+  Projet       : rhplus
+  Genere le    : 30/03/2026 a 13:36
+  Commits      : 2
+  Versions     : 1
+  Branches     : 1
+  Fichiers src : 480
+  Non commites : 3 fichier(s)
+
+==================================================
+  FIN DU RAPPORT
+  Envoyer HISTOIRE_PROJET.txt a Claude
+==================================================

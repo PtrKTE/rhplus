@@ -463,7 +463,7 @@ class EmployeResource extends Resource
                         $companyId = session('company_id', 1);
                         Excel::import(
                             new EmployesImport($companyId),
-                            storage_path('app/' . $data['fichier'])
+                            \Illuminate\Support\Facades\Storage::disk('local')->path($data['fichier'])
                         );
                         FilamentNotification::make()
                             ->title('Import terminé')

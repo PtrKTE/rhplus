@@ -1,0 +1,40 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(php -l /Applications/MAMP/htdocs/rhplus/app/Services/BulletinPdfService.php)",
+      "Bash(php -l /Applications/MAMP/htdocs/rhplus/app/Services/ContratGenerator.php)",
+      "Bash(php -l /Applications/MAMP/htdocs/rhplus/app/Filament/Resources/BulletinPaieResource.php)",
+      "Bash(php -l /Applications/MAMP/htdocs/rhplus/app/Filament/Resources/ContratResource.php)",
+      "Bash(/Applications/MAMP/bin/php/php8.3.14/bin/php artisan:*)",
+      "Bash(/Applications/MAMP/bin/php/php8.3.30/bin/php artisan:*)",
+      "Bash(/Applications/MAMP/bin/php/php8.4.18/bin/php artisan:*)",
+      "Bash(/Applications/MAMP/bin/php/php8.4.18/bin/php -l app/Imports/EmployesImport.php)",
+      "Bash(/Applications/MAMP/bin/php/php8.4.18/bin/php -l app/Notifications/CongeApprouveNotification.php)",
+      "Bash(/Applications/MAMP/bin/php/php8.4.18/bin/php -l app/Notifications/CongeRefuseNotification.php)",
+      "Bash(/Applications/MAMP/bin/php/php8.4.18/bin/php -l app/Observers/CongeObserver.php)",
+      "Bash(/Applications/MAMP/bin/php/php8.4.18/bin/php -l app/Filament/Resources/EmployeResource.php)",
+      "Bash(/Applications/MAMP/bin/php/php8.4.18/bin/php -l app/Filament/Resources/JourFerieResource.php)",
+      "Bash(/Applications/MAMP/bin/php/php8.4.18/bin/php -l app/Filament/Resources/UtilisateurResource.php)",
+      "Bash(/Applications/MAMP/bin/php/php8.4.18/bin/php -l app/Filament/Resources/UtilisateurResource/Pages/EditUtilisateur.php)",
+      "Bash(/Applications/MAMP/bin/php/php8.4.18/bin/php -l app/Filament/Resources/UtilisateurResource/Pages/CreateUtilisateur.php)",
+      "Bash(grep -n \"nb_parts_igr\\\\|nb_enfants\" /Applications/MAMP/htdocs/rhplus/database/migrations/*employes*)",
+      "Bash(/tmp/test_import_employes.csv:*)",
+      "Bash(/Applications/MAMP/bin/php/php8.4.18/bin/php -l app/Filament/Resources/EvaluationResource.php)",
+      "Bash(/Applications/MAMP/bin/php/php8.4.18/bin/php -l app/Filament/Resources/AvenantResource.php)",
+      "Bash(/Applications/MAMP/bin/php/php8.4.18/bin/php -l app/Filament/Resources/FormationResource.php)",
+      "Bash(/Applications/MAMP/bin/php/php8.4.18/bin/php -l app/Filament/Resources/HistoriqueResource.php)",
+      "Bash(grep -rn \"fn \\(string $state\\): string => match\" /Applications/MAMP/htdocs/rhplus/app/Filament/)",
+      "Bash(/Applications/MAMP/bin/php/php8.4.18/bin/php -r \":*)",
+      "Bash(git tag:*)",
+      "Bash(git remote:*)",
+      "Bash(git push:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(cat /Applications/MAMP/htdocs/rhplus/app/Providers/Filament/*.php)",
+      "Bash(grep -E \"->id\\\\\\(|->path\\\\\\(\" /Applications/MAMP/htdocs/rhplus/app/Providers/Filament/*.php)"
+    ],
+    "additionalDirectories": [
+      "/Applications/MAMP/bin/php/php8.4.18/bin"
+    ]
+  }
+}
